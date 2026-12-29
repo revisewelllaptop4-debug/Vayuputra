@@ -485,6 +485,7 @@ let page=0;
 function filter(){
   const q=$('find').value.trim().toLowerCase();let n=0;const hits=[];
   tiles.forEach(b=>{const ok=(q||cat<0||+b.dataset.g===cat)&&['h4','small','p'].map(e=>b.querySelector(e).textContent).join(' ').toLowerCase().includes(q);b.hidden=true;if(ok){hits.push(b);n++}});
+  if(cat<0&&!q){const i=hits.findIndex(b=>b.dataset.n==='Vinyl Sticker');if(i>4)hits.splice(4,0,...hits.splice(i,1))}
   $('nores').hidden=n>0;$('items').style.display=n?'':'none';
   const box=$('items'),phone=innerWidth<=820;
   const cols=phone?2:box.clientWidth>=960?4:3;
