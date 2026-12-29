@@ -378,7 +378,12 @@ body #how{background:var(--dark);color:#fff}body #how h2,body #how h3,body #how 
 body #how .steps p{color:#c3cbdb!important}
 @media(min-width:821px){body #how .steps li,body #how .steps li:hover{background:#ffffff0f;border-color:#ffffff26}}
 @media(max-width:820px){body #how .steps li::before{box-shadow:0 0 0 6px var(--dark)!important}body #how .steps li:not(:last-child)::after{background:#ffffff33}}
-</style></head>
+</style><style>
+/* section loading animation */
+header.front,body>section,body>footer{position:relative}
+.pressbar{display:block;position:absolute;top:0;left:0;right:0;height:4px;z-index:4;pointer-events:none;opacity:0;transform-origin:left;background:linear-gradient(90deg,#00a3e0 25%,#e5007e 0 50%,#ffd500 0 75%,#111a2e 0)}
+</style>
+</head>
 <body>
 <nav id="top"><div class="w"><a class="logo" href="#top"><i>V</i><span>Vayuputra<small lang="kn">ವಾಯುಪುತ್ರ ಮುದ್ರಣ</small></span></a>
 <div class="links"><a href="#print">Products</a><a class="x" href="#how">How to order</a><a href="https://vayu.revisewell.com/">Login</a><a class="mlist" href="#ask">My list</a><a class="mcall" href="tel:+919019977771">Call 90199 77771</a></div><button type="button" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -546,6 +551,43 @@ const on=c.classList.contains('on');if(e.type==='change'&&!e.target.value)return
 t.firstElementChild.textContent=c.dataset.n+(on?' added to your list':' removed from your list');t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,2800)};
 items.addEventListener('click',e=>{if(e.target.closest('.add'))note(e)});items.addEventListener('change',note);
 t.addEventListener('click',e=>{if(e.target.closest('a'))t.hidden=true});}
+</script>
+<script>
+/* section loading animation: content "prints" in as it scrolls into view */
+if(window.IntersectionObserver&&Element.prototype.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const ease='cubic-bezier(.22,1,.36,1)';
+const waiting=new Map();
+const io=new IntersectionObserver(entries=>{
+  let i=0;
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const a=waiting.get(e.target);
+    io.unobserve(e.target);waiting.delete(e.target);
+    a.effect.updateTiming({delay:Math.min(i++*90,630)});
+    a.play();
+  });
+});
+document.querySelectorAll('.front>div>*,.phead,#print .sub,#cats,.now,.card,#pager,#how h2,#how .steps li,#how .acc,#ask h2,.shot,.form,footer .w>*').forEach(el=>{
+  const a=el.animate([
+    {opacity:0,clipPath:'inset(-24px -24px 90% -24px)',transform:'translateY(28px)'},
+    {opacity:1,clipPath:'inset(-24px -24px -24px -24px)',transform:'translateY(0)'}
+  ],{duration:900,easing:ease,fill:'backwards'});
+  a.pause();waiting.set(el,a);io.observe(el);
+});
+const bars=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  bars.unobserve(e.target);
+  const bar=document.createElement('span');
+  bar.className='pressbar';bar.setAttribute('aria-hidden','true');
+  e.target.append(bar);
+  bar.animate([
+    {opacity:1,transform:'scaleX(0)'},
+    {opacity:1,transform:'scaleX(1)',offset:.7},
+    {opacity:0,transform:'scaleX(1)'}
+  ],{duration:1300,easing:'cubic-bezier(.65,0,.35,1)'}).onfinish=()=>bar.remove();
+}));
+document.querySelectorAll('header.front,body>section,body>footer').forEach(el=>bars.observe(el));
+}
 </script>
 </body>
 </html>
