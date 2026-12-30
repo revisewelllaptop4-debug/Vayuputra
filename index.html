@@ -503,7 +503,8 @@ $('find').oninput=()=>{page=0;filter()};
 function toList(){if(innerWidth>820)return;const side=document.querySelector('.cat .side'),d=$('items').parentElement.getBoundingClientRect().top-parseFloat(getComputedStyle(side).top)-side.offsetHeight;if(d<0)scrollBy({top:d,behavior:'instant'})}
 $('prev').onclick=()=>{page--;filter();toList()};$('next').onclick=()=>{page++;filter();toList()};
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;filter()}});
-$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;page=0;$('find').value='';filter();save();toList()};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;page=0;$('find').value='';filter();save();if(cat<0)toProducts();else toList()};
+function toProducts(){const side=document.querySelector('.cat .side'),top=$('items').parentElement.getBoundingClientRect().top,gap=innerWidth>820?90:parseFloat(getComputedStyle(side).top)+side.offsetHeight;scrollBy({top:top-gap,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
 
 
 function link(){
