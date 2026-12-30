@@ -383,12 +383,38 @@ body #how .steps p{color:#c3cbdb!important}
 header.front,body>section,body>footer{position:relative}
 .pressbar{display:block;position:absolute;top:0;left:0;right:0;height:4px;z-index:4;pointer-events:none;opacity:0;transform-origin:left;background:linear-gradient(90deg,#00a3e0 25%,#e5007e 0 50%,#ffd500 0 75%,#111a2e 0)}
 </style>
+<style>
+header.front{background:#111a2e}
+.bgs{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.bgs>span{position:absolute;inset:0;background:#111a2e;opacity:0}
+.bgs>span:first-child{opacity:1}
+.bgs img,.bgs>span::after{position:absolute;top:0;right:0;width:62%;height:100%}
+.bgs img{object-fit:cover;background:#fff}
+.bgs>span::after{content:"";background:linear-gradient(90deg,#111a2e,#111a2e99 25%,#111a2e33 60%)}
+.bgs .old img,.bgs .old::after{width:100%}
+.bgs .old img{background:none}
+.bgs .old::after{background:linear-gradient(90deg,#111a2ef2 30%,#111a2e99 70%,#111a2e40)}
+@media(prefers-reduced-motion:no-preference){.bgs>span{animation:bgswap 15s infinite}.bgs>span:nth-child(2){animation-delay:-10s}.bgs>span:nth-child(3){animation-delay:-5s}}
+@keyframes bgswap{0%,27%{opacity:1}33%,94%{opacity:0}100%{opacity:1}}
+@media(max-width:820px){.bgs img,.bgs>span::after{width:100%;height:65%}.bgs>span::after{background:linear-gradient(#111a2e40,#111a2ebf 55%,#111a2e)}
+.bgs .old img,.bgs .old::after{height:100%}.bgs .old::after{background:linear-gradient(180deg,#111a2e33,#111a2ea6 40%,#111a2ef7 85%)}}
+.bgs>span:not(.old) img,.bgs>span:not(.old)::after{width:100%;height:100%}
+.bgs>span:not(.old) img{filter:brightness(.65)}
+.bgs>span:not(.old)::after{background:linear-gradient(90deg,#111a2ef2 30%,#111a2e99 70%,#111a2e40)}
+@media(max-width:820px){.bgs>span:not(.old)::after{background:linear-gradient(180deg,#111a2e33,#111a2ea6 40%,#111a2ef7 85%)}}
+.bgs img{transform:translateX(7%) scale(1.16)}
+@media(min-width:821px){.bgs>span.old::after,.bgs>span:not(.old)::after{background:linear-gradient(90deg,#111a2ebf 30%,#111a2e66 65%,#111a2e26)}}
+.bgs>span:nth-child(3) img{object-fit:contain;object-position:85% 50%;transform:none}
+@media(max-width:820px){.bgs>span:nth-child(3) img{object-position:50% 20%}}
+.bgs>span:nth-child(3) img{transform:scale(1.15);transform-origin:85% 50%}
+@media(max-width:820px){.bgs>span:nth-child(3) img{transform-origin:50% 20%}}
+</style>
 </head>
 <body>
 <nav id="top"><div class="w"><a class="logo" href="#top"><i>V</i><span>Vayuputra<small lang="kn">ವಾಯುಪುತ್ರ ಮುದ್ರಣ</small></span></a>
 <div class="links"><a href="#print">Products</a><a class="x" href="#how">How to order</a><a href="https://vayu.revisewell.com/">Login</a><a class="mlist" href="#ask">My list</a><a class="mcall" href="tel:+919019977771">Call 90199 77771</a></div><button type="button" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="call x" href="tel:+919019977771">Call 90199 77771</a></div></nav>
-<header class="front"><div><h1>Bellary’s Best Printing</h1><p lang="kn">ವಾಯುಪುತ್ರ ಮುದ್ರಣ, ಬಳ್ಳಾರಿ</p>
+<header class="front"><span class="bgs" aria-hidden="true"><span class="old"><img src="hero.jpg" data-u="https://images.unsplash.com/photo-1693031630369-bd429a57f115?fm=jpg&q=70&w=1920&auto=format&fit=crop" alt="" onerror="if(this.dataset.u){this.src=this.dataset.u;this.dataset.u=''}else this.remove()"></span><span><img src="https://copiermax.com/wp-content/uploads/2024/02/main-1-small-pic-accuriopress-c4070-c4080-768x768.png.webp" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><img src="https://www.kelingraphics.com/eco-solvent-machines/SMART.webp" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span></span><div><h1>Bellary’s Best Printing</h1><p lang="kn">ವಾಯುಪುತ್ರ ಮುದ್ರಣ, ಬಳ್ಳಾರಿ</p>
 <p>A flex board for your shop, cards for a wedding, bill books for the counter. Bring it to us and we’ll print it here in Ballari.</p>
 <div class="acts"><a class="btn" data-wa href="https://wa.me/919019977771">Send design on WhatsApp</a><a class="btn alt" href="#print">See our products</a></div>
 </div>
